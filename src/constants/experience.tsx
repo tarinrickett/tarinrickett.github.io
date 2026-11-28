@@ -34,7 +34,7 @@ export const advisingExperienceCards = [
     title: "Board Member",
     company: "WAKE",
     location: "London, U.K.",
-    img: "community/wake.jpg",
+    img: "community/board.jpeg",
     tags: ["Community building"]
   },
   {
@@ -83,23 +83,30 @@ export const advisingExperienceCards = [
 
 export const speakerExperienceCards = [
   {
+    title: "What AI Can't Do (Yet)",
+    company: "SheBytesBack",
+    location: "London, U.K.",
+    date: "July 2026",
+    img: "speaker/shebytes.jpeg",
+    tags: ["AI", "Career development"],
+    url: "https://www.linkedin.com/posts/amber-shand_womenintech-softwareengineers-aievent-ugcPost-7484762148737474560-y_f3/"
+  },
+  {
     title: "Lifting As You Climb",
     company: "WIT Global Conference",
     location: "Virtual",
     date: "May 2026",
     img: "speaker/wit-global.png",
     tags: ["Career development", "Mentorship"],
-    comingSoon: true,
   },
-  {
-    title: "Empathy for Everyone",
-    company: "DiBi Conference",
-    location: "Edinburgh, Scotland",
-    date: "March 2026",
-    img: "speaker/dibi2.png",
-    tags: ["Design thinking", "User experience", "User research"],
-    comingSoon: true,
-  },
+  // {
+  //   title: "Empathy for Everyone",
+  //   company: "DiBi Conference",
+  //   location: "Edinburgh, Scotland",
+  //   date: "March 2026",
+  //   img: "speaker/dibi2.png",
+  //   tags: ["Design thinking", "User experience", "User research"],
+  // },
   {
     title: "Behind the Screens",
     company: "Day for Girls",

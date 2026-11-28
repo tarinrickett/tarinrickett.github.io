@@ -33,8 +33,8 @@ export default function Home() {
         </div>
       </main>
       <Divider />
-      <CardSection title="Technical Product Leader" cards={techExperienceCards} />
-      <CardSection title="Community Builder" cards={advisingExperienceCards} />
+      <CardSection title="Growth Engineering" cards={techExperienceCards} />
+      <CardSection title="Social Impact" cards={advisingExperienceCards} />
       <CardSection title="Speaker & Workshop Lead" cards={speakerExperienceCards} />
       <Footer />
     </div>
