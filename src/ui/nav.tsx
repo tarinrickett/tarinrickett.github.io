@@ -1,6 +1,6 @@
 'use client';
 
-import { Logo } from "@/ui/theming";
+import { Logo } from "./logo";
 
 export function Nav() {
   const toggleDarkMode = () => {
@@ -10,7 +10,7 @@ export function Nav() {
   return (
     <nav className="nav bg-color-canvas w-full max-w-7xl mx-auto px-4 sm:px-8 pt-4">
       <div className="nav-logo flex items-center justify-between h-14">
-        <Logo />
+        <Logo className="w-14 h-14" />
 
         <div className="nav-links flex gap-6 ml-4 pb-4 border-b-4 border-accent w-full justify-end">
           <button className="nav-links__dark-mode-toggle hover:cursor-pointer" onClick={toggleDarkMode} aria-label="Toggle dark mode on/off">
