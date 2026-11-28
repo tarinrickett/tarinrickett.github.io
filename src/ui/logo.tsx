@@ -1,13 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { palette } from '../constants/theming';
 
 /** Tarin logo as inline SVG so it themes with the site's light/dark colors. */
 const SPOKE_COUNT = 16;
 const STEP = 360 / SPOKE_COUNT;
 // Spoke 0 is the first one clockwise from the top; angles are degrees from 12 o'clock.
 const SPOKES = Array.from({ length: SPOKE_COUNT }, (_, i) => STEP / 2 + i * STEP);
-const COLORS = ['hot-pink', 'coral-red', 'marigold-yellow', 'electric-green', 'cerulean-blue', 'lavender-purple'];
 // Hover rainbow, clockwise starting at the top-right spoke.
 const RAINBOW = [
   'lavender-purple', 'electric-green', 'coral-red', 'cerulean-blue',
@@ -19,11 +19,13 @@ const TICK_MS = 90; // one spoke is revealed per tick, then colors shift every 3
 const SHIFT_TICKS = 3;
 const SPIN_EVENT = 'logo-spin';
 
+// Master's theming sets the accent by putting a palette class on <html>.
 function randomizeAccent() {
   const root = document.documentElement;
-  const current = root.style.getPropertyValue('--color-accent');
-  const options = COLORS.map((c) => `var(--${c})`).filter((c) => c !== current);
-  root.style.setProperty('--color-accent', options[Math.floor(Math.random() * options.length)]);
+  const current = palette.find((c) => root.classList.contains(c));
+  const options = palette.filter((c) => c !== current);
+  palette.forEach((c) => root.classList.remove(c));
+  root.classList.add(options[Math.floor(Math.random() * options.length)]);
   window.dispatchEvent(new Event(SPIN_EVENT));
 }
 
