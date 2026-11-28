@@ -11,9 +11,18 @@ export default function Home() {
       <Nav />
       <main className="main px-4 sm:px-8 max-w-7xl mx-auto">
         <div className="hero flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <div className="hero-image flex-shrink-0">
-            <Image src="/bubble--green.png" alt="Tarin" width={240} height={240} className="block dark:hidden" />
-            <Image src="/bubble--purple.png" alt="Tarin" width={240} height={240} className="hidden dark:block" />
+          <div className="hero-image relative flex-shrink-0 w-[240px] h-[240px]">
+            {/* Accent-colored backdrop (ring + background), so it follows the theme color */}
+            <div
+              className="absolute inset-0 bg-accent transition-colors duration-300"
+              style={{
+                maskImage: "url(/bubble-mask.png)",
+                WebkitMaskImage: "url(/bubble-mask.png)",
+                maskSize: "100% 100%",
+                WebkitMaskSize: "100% 100%",
+              }}
+            />
+            <Image src="/bubble.png" alt="Tarin" width={240} height={240} className="relative" />
           </div>
           <div className="hero-body my-auto">
             <h1 className="hero-title text-4xl font-bold inline">Hi, I&apos;m Tarin!</h1>

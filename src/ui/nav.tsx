@@ -1,6 +1,6 @@
 'use client';
 
-import Image from "next/image";
+import { Logo } from "./logo";
 
 export function Nav() {
   const toggleDarkMode = () => {
@@ -11,8 +11,7 @@ export function Nav() {
     <nav className="nav bg-color-canvas w-full max-w-7xl mx-auto px-4 sm:px-8 pt-4">
       <div className="nav-logo flex items-center justify-between h-14">
         <a href="#">
-          <Image src="/logo--green.png" alt="Tarin" width={56} height={56} className="block dark:hidden" />
-          <Image src="/logo--purple--dark.png" alt="Tarin" width={56} height={56} className="hidden dark:block" />
+          <Logo className="w-14 h-14" />
         </a>
 
         <div className="nav-links flex gap-6 ml-4 pb-4 border-b-4 border-accent w-full justify-end">
