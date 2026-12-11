@@ -11,7 +11,6 @@ export function CardSection(props: {
     location?: string, 
     date?: string, 
     img: string, 
-    tags?: string[],
     comingSoon?: boolean,
   }>
 }) {

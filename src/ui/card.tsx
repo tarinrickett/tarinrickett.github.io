@@ -1,5 +1,4 @@
 'use client';
-import { Tag } from "@/ui/tag";
 
 export function Card(props: {
     title: string,
@@ -7,7 +6,6 @@ export function Card(props: {
     location?: string,
     date?: string,
     img: string,
-    tags?: string[],
     comingSoon?: boolean,
 }) {
   return (
@@ -22,13 +20,6 @@ export function Card(props: {
             <h3>{props.title}</h3>
             <h4>{props.company}{props.location && ` • ${props.location}`}</h4>
         </div>
-        {props.tags && (
-            <div className="card__tags mt-4 flex flex-row gap-2 flex-wrap">
-                {props.tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                ))}
-            </div>
-        )}
     </div>
   );
 }
