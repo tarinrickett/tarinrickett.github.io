@@ -35,27 +35,26 @@
   h1 .max{color:var(--color-accent);transition:color .3s}
   .sub{margin:0 0 20px;opacity:.8;font-style:normal}
   form{display:flex;flex-direction:column;gap:10px}
-  .switch{background:none;border:0;padding:6px;cursor:pointer;font-size:14px;font-weight:500;color:inherit;opacity:.75;text-align:center}
-  .switch:hover{opacity:1;text-decoration:underline}
   .combo{position:relative}
   .combo input{padding-right:44px}
-  .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:color-mix(in srgb,var(--color-base) 15%,transparent);cursor:pointer;padding:0}
+  .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:color-mix(in srgb,var(--color-base) 15%,transparent);color:inherit;cursor:pointer;padding:0}
   .clear:hover{background:color-mix(in srgb,var(--color-base) 30%,transparent)}
+  .clear .i-search{display:none}
+  .clear.is-empty{background:none;opacity:.6;cursor:text}
+  .clear.is-empty .i-x{display:none}
+  .clear.is-empty .i-search{display:block}
   .suggest{position:absolute;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--color-canvas);border:2px solid var(--color-accent);border-radius:8px;z-index:5;max-height:240px;overflow:auto}
   .suggest li{padding:10px 12px;border-radius:6px;cursor:pointer}
   .suggest li:hover,.suggest li.on{background:color-mix(in srgb,var(--color-accent) 22%,transparent)}
-  input[type=email],input[type=text]{width:100%;padding:14px;font-size:16px;border:2px solid color-mix(in srgb,var(--color-base) 25%,transparent);border-radius:8px;background:transparent;text-transform:none}
+  input[type=text]{width:100%;padding:14px;font-size:16px;border:2px solid color-mix(in srgb,var(--color-base) 25%,transparent);border-radius:8px;background:transparent;text-transform:lowercase}
   input::placeholder{text-transform:lowercase;color:color-mix(in srgb,var(--color-base) 50%,transparent)}
   input:focus{outline:0;border-color:var(--color-accent)}
   .submit{padding:14px;font-size:16px;font-weight:700;color:var(--dark);background:var(--color-accent);border:0;border-radius:8px;cursor:pointer;transition:filter .15s}
   .submit:hover{filter:brightness(1.1)}
   #formError:not(:empty){margin-top:16px}
-  #results{margin-top:4px}
+  #results{margin-top:28px}
   [hidden]{display:none!important}
-  .back{background:none;border:0;padding:8px 0;margin:4px 0 12px;cursor:pointer;font-weight:600;color:inherit;font-size:15px}
-  .back:hover{text-decoration:underline}
-  .also{font-size:13px;margin:0 0 12px;opacity:.85}
-  .also a{color:var(--color-accent);font-weight:600}
+  .results-mode .sub,.results-mode #companyForm label,.results-mode #companyForm .submit{display:none}
   .msg{padding:14px 16px;border-radius:8px;border:2px dashed var(--color-accent)}
   .msg.error{border-style:solid;border-color:var(--coral-red)}
   .msg strong{display:block;font-style:normal}
@@ -96,25 +95,14 @@
       <div id="search">
       <p class="sub">Find out if your employer matches donations, matches volunteer hours, or gives you paid time off to volunteer.</p>
 
-      <form id="form" novalidate>
-        <label for="email">Work email</label>
-        <div class="combo">
-          <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
-          <button type="button" class="clear" data-for="email" aria-label="Clear" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
-        <button class="submit" type="submit">Check my benefits</button>
-        <button class="switch" type="button" data-to="company">or search by company name</button>
-      </form>
-
-      <form id="companyForm" autocomplete="off" hidden novalidate>
+      <form id="companyForm" autocomplete="off" novalidate>
         <label for="company">Company name</label>
         <div class="combo">
           <input id="company" type="text" placeholder="Search for a company" autocomplete="off" autocapitalize="off" spellcheck="false">
-          <button type="button" class="clear" data-for="company" aria-label="Clear" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <button type="button" class="clear is-empty" data-for="company" aria-label="Search" tabindex="-1"><svg class="i-x" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><svg class="i-search" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
           <ul id="suggest" class="suggest" role="listbox" hidden></ul>
         </div>
         <button class="submit" type="submit">Check my benefits</button>
-        <button class="switch" type="button" data-to="email">or search by email</button>
       </form>
       <div id="formError" aria-live="polite"></div>
       </div>
@@ -123,10 +111,10 @@
   </main>
 </div>
 
-<script src="/max/data.js"></script>
+<script src="data.js"></script>
 <script>
-const PERSONAL = new Set(['gmail.com','googlemail.com','yahoo.com','outlook.com','hotmail.com','live.com','icloud.com','me.com','aol.com','proton.me','protonmail.com','msn.com']);
 const $ = id => document.getElementById(id);
+const FLOAT = document.querySelector('.float');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // theme: same behavior as the main site (logo cycles accent color, sun/moon toggles dark mode)
@@ -138,10 +126,6 @@ $('logo').addEventListener('click', () => {
   const g = $('logo').querySelector('g'); if (g) { g.dataset.r = (+g.dataset.r || 0) + 90; g.style.transform = `rotate(${g.dataset.r}deg)`; }
 });
 $('mode').addEventListener('click', () => root.classList.toggle('dark'));
-
-// domain -> companies
-const byDomain = {};
-MATCHMAX_DATA.forEach(c => c.domains.forEach(d => (byDomain[d] = byDomain[d] || []).push(c)));
 
 function benefit(title, flag, rows){
   const state = flag === 'Y' ? 'yes' : flag === 'N' ? 'no' : 'unknown';
@@ -171,25 +155,10 @@ function card(c){
   </section>`;
 }
 
-const slug = c => c.company.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const bySlug = {};
-MATCHMAX_DATA.forEach(c => bySlug[slug(c)] = c);
-
-const BASE = '/max/';
-
-// toggle between email and company search
-function setMode(which){
-  const email = which === 'email';
-  $('form').hidden = !email; $('companyForm').hidden = email;
-  $('formError').innerHTML = ''; $('suggest').hidden = true;
-  $(email ? 'email' : 'company').focus();
-}
-document.querySelectorAll('.switch').forEach(b => b.addEventListener('click', () => setMode(b.dataset.to)));
-
-// clear (x) buttons in the inputs
+// right-hand icon in the inputs: magnifier when empty, x (clear) when there is text
 document.querySelectorAll('.clear').forEach(b => {
   const input = $(b.dataset.for);
-  const sync = () => { b.hidden = !input.value; };
+  const sync = () => { b.classList.toggle('is-empty', !input.value); b.setAttribute('aria-label', input.value ? 'Clear' : 'Search'); };
   input.addEventListener('input', sync);
   b.addEventListener('click', () => {
     input.value = ''; sync(); $('formError').innerHTML = ''; $('suggest').hidden = true; input.focus();
@@ -213,7 +182,7 @@ function renderSuggest(){
   list.hidden = !shown.length;
   list.innerHTML = shown.map((c, i) => `<li role="option" data-i="${i}">${esc(c.company)}</li>`).join('');
 }
-function pick(c){ $('suggest').hidden = true; history.pushState({}, '', BASE + slug(c)); company(c, []); }
+function pick(c){ $('suggest').hidden = true; company(c); }
 $('company').addEventListener('input', () => { $('formError').innerHTML = ''; renderSuggest(); });
 $('company').addEventListener('keydown', e => {
   const items = [...$('suggest').children];
@@ -235,72 +204,21 @@ $('companyForm').addEventListener('submit', e => {
   document.title = 'Max your impact';
   show(`<div class="msg"><strong>We don’t have ${esc(q)} on our list yet</strong>We’re still adding companies. Check with your HR team or benefits portal in the meantime.</div>`);
 });
-const backBtn = '<button class="back" type="button" id="back">← New search</button>';
-
+// results replace the intro and buttons; an empty company search bar stays under the headline
 function show(html){
-  $('search').hidden = true;
+  FLOAT.classList.add('results-mode');
+  $('formError').innerHTML = '';
+  $('company').value = '';
+  $('company').dispatchEvent(new Event('input'));
+  $('suggest').hidden = true;
   const r = $('results'); r.hidden = false;
-  r.innerHTML = backBtn + html;
-  $('back').addEventListener('click', () => go(BASE));
-  window.scrollTo(0, 0);
+  r.innerHTML = html;
 }
-function home(){
-  $('results').hidden = true; $('results').innerHTML = '';
-  $('search').hidden = false; $('suggest').hidden = true;
-  document.title = 'Max your impact';
-}
-function company(c, others){
+function company(c){
   document.title = c.company + ' – Max your impact';
-  const also = others && others.length
-    ? `<p class="also">This email domain is also used by ${others.map(o => `<a href="${BASE}${slug(o)}" data-go>${esc(o.company)}</a>`).join(', ')}.</p>` : '';
-  show(also + card(c));
+  show(card(c));
 }
-function route(){
-  const s = location.pathname.replace(/^\/max\/?/, '').replace(/\/+$/, '').toLowerCase();
-  if (!s) return home();
-  const c = bySlug[s];
-  if (c) return company(c, []);
-  document.title = 'Max your impact';
-  show('<div class="msg"><strong>We don’t have that company on our list yet</strong>We’re still adding companies. Check with your HR team or benefits portal in the meantime.</div>');
-}
-function go(path){ history.pushState({}, '', path); route(); }
-window.addEventListener('popstate', route);
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[data-go]');
-  if (a) { e.preventDefault(); go(a.getAttribute('href')); }
-});
 
-$('form').addEventListener('submit', e => {
-  e.preventDefault();
-  const err = $('formError');
-  const email = $('email').value.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    err.innerHTML = '<div class="msg error"><strong>Enter a valid email</strong>For example, you@company.com</div>';
-    return;
-  }
-  const domain = email.split('@')[1];
-  if (PERSONAL.has(domain)) {
-    err.innerHTML = '<div class="msg error"><strong>Please use your work email</strong>We can’t tell which company you work for from a personal address.</div>';
-    return;
-  }
-  err.innerHTML = '';
-  // exact domain, or a subdomain (us.ibm.com -> ibm.com)
-  const parts = domain.split('.');
-  let hits = null;
-  for (let i = 0; i < parts.length - 1 && !hits; i++) hits = byDomain[parts.slice(i).join('.')];
-  if (!hits) {
-    document.title = 'Max your impact';
-    show(`<div class="msg"><strong>We don’t have ${esc(domain)} on our list yet</strong>We’re still adding companies. Check with your HR team or benefits portal in the meantime.</div>`);
-    return;
-  }
-  // shared domain (e.g. google.com): lead with the company whose name matches the domain
-  const label = domain.split('.').slice(-2, -1)[0];
-  const lead = hits.find(c => slug(c).includes(label)) || hits[0];
-  history.pushState({}, '', BASE + slug(lead));
-  company(lead, hits.filter(c => c !== lead));
-});
-
-route();
 </script>
 </body>
 </html>
